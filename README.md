@@ -28,8 +28,8 @@ See [skills/etix/SKILL.md](skills/etix/SKILL.md) for full install steps: add the
 
 ```bash
 npm ci
-npm run build   # tsc --noEmit + esbuild bundle → dist/bundle.js
-npm test        # vitest
+npm run build   # tsc --noEmit + mcp-utils-bundle → dist/bundle.js
+npm test        # typecheck (src + tests) + vitest
 ```
 
 ## Acknowledgement of Terms

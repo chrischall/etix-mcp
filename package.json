@@ -34,6 +34,7 @@
   "scripts": {
     "build": "tsc --noEmit && npm run bundle",
     "bundle": "mcp-utils-bundle --ws-no-native",
+    "skills:check": "mcp-utils-skill-sections --check",
     "dev": "node dist/bundle.js",
     "test": "npm run typecheck && vitest run",
     "test:watch": "vitest",

@@ -57,8 +57,9 @@ src/
 
 - **TDD.** Failing test → minimal code → green. `npm test` (vitest) must stay green.
 - **Results** via `minifiedResult(data)`; errors via typed `Error` subclasses (`BotWallError`) with actionable hints.
-- **Version** lives only in `src/version.ts`; release-please bumps it (+ the manifests listed in `release-please-config.json` `extra-files`). `tests/version-sync.test.ts` guards drift. Don't hand-bump.
-- **Server-boot smoke test** (`tests/server-boot.test.ts`) spawns the real `dist/bundle.js` with no `node_modules` and asserts the initialize + tools/list handshake — catches eager-import crashes the unit tests can't.
+- **Versioning, version-carrying files and the server.json description cap:** see `docs/fleet-conventions.md` in [`chrischall/workflows`](https://github.com/chrischall/workflows).
+- **Contract tests use the mcp-utils `/test` kit.** `tests/server-boot.test.ts` (`defineServerBootSuite`) boots the real `dist/bundle.js` with and without `node_modules`; the annotation, `_meta.mint`, manifest-roster, packaging and release-file tests read the built bundle's `tools/list` via `listBundleTools`, building it first when `dist/` is missing.
+- **Typecheck covers tests:** `npm run typecheck` uses `tsconfig.test.json` (the mcp-utils test preset). Skill boilerplate (setup, context groups) is generated: `npm run skills:check`, or `npx mcp-utils-skill-sections --write` after a manifest/mint change.
 
 ## Setup / publishing
 
