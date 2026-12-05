@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterAll } from 'vitest';
 import { BotWallError, EtixClient } from '../../src/client.js';
 import type { EtixTransport } from '../../src/transport.js';
 import { registerHealthcheckTools } from '../../src/tools/healthcheck.js';
-import { classifyBridgeError } from '../../src/transport-fetchproxy.js';
+import { classifyBridgeError } from '@chrischall/mcp-utils/fetchproxy';
 import type { BridgeProbeResult, BridgeStatus } from '../../src/transport.js';
 import { createTestHarness, parseToolResult } from '../helpers.js';
 

@@ -18,7 +18,14 @@
       "environmentVariables": [
         {
           "name": "ETIX_WS_PORT",
-          "description": "Override the fetchproxy WebSocket port (default 37149).",
+          "description": "Override the fetchproxy WebSocket port for this server only (default: FETCHPROXY_WS_PORT, else 37149).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "FETCHPROXY_WS_PORT",
+          "description": "The fetchproxy WebSocket port shared by every fleet server (default 37149).",
           "isRequired": false,
           "format": "string",
           "isSecret": false

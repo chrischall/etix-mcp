@@ -1,14 +1,12 @@
 // Environment-derived configuration.
 import { readPortEnv } from '@chrischall/mcp-utils';
 
-/** The whole fetchproxy fleet binds this one concentrator port; the
- *  ContextMint Bridge extension dials it. A fetchproxy MCP MUST default to
- *  it or the extension never connects. */
-export const DEFAULT_PORT = 37_149;
-
-/** The bridge port from `ETIX_WS_PORT`, via mcp-utils `readPortEnv`: unset,
- *  an unexpanded `${…}` placeholder, non-integer or out-of-range values all
- *  fall back to {@link DEFAULT_PORT} rather than becoming `NaN`. */
-export function bridgePort(env: NodeJS.ProcessEnv = process.env): number {
-  return readPortEnv('ETIX_WS_PORT', DEFAULT_PORT, { env });
+/** The bridge port from `ETIX_WS_PORT`, via mcp-utils `readPortEnv`: an
+ *  unexpanded `${…}` placeholder, non-integer or out-of-range value is ignored
+ *  rather than becoming `NaN`. Unset (or junk) yields `undefined`, which is NOT
+ *  forwarded, so `@fetchproxy/server` applies its own
+ *  `FETCHPROXY_WS_PORT ?? 37149` default — the shared fleet port the
+ *  ContextMint Bridge extension dials. */
+export function bridgePort(env: NodeJS.ProcessEnv = process.env): number | undefined {
+  return readPortEnv('ETIX_WS_PORT', undefined, { env });
 }

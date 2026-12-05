@@ -9,12 +9,12 @@ const readJson = (f: string) => JSON.parse(readFileSync(join(root, f), 'utf8'));
 
 /**
  * The env keys the server honours. `ETIX_WS_PORT` and `ETIX_DEBUG` are this
- * server's own (.env.example); `FETCHPROXY_WS_HOST` and
+ * server's own (.env.example); `FETCHPROXY_WS_HOST`, `FETCHPROXY_WS_PORT` and
  * `FETCHPROXY_IDENTITY_DIR` are read by the bundled `@fetchproxy/server`
- * because etix never passes `host` / `identityDir`. It always passes `port`,
- * so `FETCHPROXY_WS_PORT` is NOT honoured and is not declared.
+ * because etix never passes `host` / `identityDir`, and passes `port` only
+ * when `ETIX_WS_PORT` is set.
  */
-const ENV = ['ETIX_DEBUG', 'ETIX_WS_PORT', 'FETCHPROXY_IDENTITY_DIR', 'FETCHPROXY_WS_HOST'];
+const ENV = ['ETIX_DEBUG', 'ETIX_WS_PORT', 'FETCHPROXY_IDENTITY_DIR', 'FETCHPROXY_WS_HOST', 'FETCHPROXY_WS_PORT'];
 
 describe('install surfaces match the server', () => {
   it('manifest.json tools[] lists exactly the served tools', async () => {

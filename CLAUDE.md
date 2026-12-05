@@ -36,8 +36,8 @@ src/
   index.ts              # entry — builds the bridge (createEtixTransport), EtixClient,
                         #   registers tool groups, connects stdio transport
   version.ts            # single VERSION source (x-release-please-version marker)
-  config.ts             # DEFAULT_PORT + bridgePort() (ETIX_WS_PORT via readPortEnv)
-  transport.ts          # EtixTransport interface
+  config.ts             # bridgePort() (ETIX_WS_PORT via readPortEnv; undefined when unset)
+  transport.ts          # EtixTransport = the slice of mcp-utils' FetchproxyTransport the client uses
   transport-fetchproxy.ts # thin factory over @chrischall/mcp-utils/fetchproxy:
                         #   createEtixTransport(): createFetchproxyTransport with debugEnvVar ETIX_DEBUG
   client.ts             # EtixClient.fetchHtml / fetchJson / postJson
@@ -48,9 +48,9 @@ src/
   tools/*.ts            # one registerXxxTools per tool
 ```
 
-- **Shared port `37149`.** The whole fetchproxy fleet binds the same concentrator port; the ContextMint Bridge extension dials it. Override via `ETIX_WS_PORT`.
+- **Shared port `37149`.** The whole fetchproxy fleet binds the same concentrator port; the ContextMint Bridge extension dials it. The port is passed only when `ETIX_WS_PORT` is set; otherwise `@fetchproxy/server` applies `FETCHPROXY_WS_PORT ?? 37149`.
 - **Bot-wall handling.** `classifyBotWall` catches the DataDome interstitial (`captcha-delivery` marker, size-guarded). The client raises a typed `BotWallError` with a "reload your etix.com tab" hint instead of feeding a captcha page to a parser.
-- **Bundle `--define`s three inert env reads** so the fleet env lint (which scans `dist/`) sees only keys the server honours: `FETCHPROXY_WS_PORT` (we always pass `port`, so fetchproxy never consults it — `ETIX_WS_PORT` is the knob) and ws's `WS_NO_BUFFER_UTIL` / `WS_NO_UTF_8_VALIDATE` (the optional native addons are never installed beside the bundle, so they can never load). The honoured keys — `ETIX_WS_PORT`, `ETIX_DEBUG`, `FETCHPROXY_WS_HOST`, `FETCHPROXY_IDENTITY_DIR` — are declared in manifest.json and server.json, pinned by `tests/manifest.test.ts`.
+- **The bundle defines ws's `WS_NO_BUFFER_UTIL` / `WS_NO_UTF_8_VALIDATE` away** so the fleet env lint (which scans `dist/`) sees only keys the server honours: the optional native addons are never installed beside the bundle, so they can never load. The honoured keys — `ETIX_WS_PORT`, `ETIX_DEBUG`, `FETCHPROXY_WS_PORT`, `FETCHPROXY_WS_HOST`, `FETCHPROXY_IDENTITY_DIR` — are declared in manifest.json and server.json, pinned by `tests/manifest.test.ts`.
 - **Parsers verified against real bytes.** Selectors + JSON-LD/dataLayer field names were diffed against the live DOM (venue 17987, performance 39004863), not guessed. Fixtures under `tests/fixtures/` mirror the real structure (secrets stripped).
 
 ## Conventions

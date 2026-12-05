@@ -15,7 +15,7 @@
 // diffed against the real bytes, not guessed — see docs/ETIX-API.md.
 
 import { parse, type HTMLElement } from 'node-html-parser';
-import { McpToolError } from '@chrischall/mcp-utils';
+import { McpToolError, isRecord, type JsonRecord } from '@chrischall/mcp-utils';
 import { decodeHtmlEntities, findJsonLdEntity, ogContent } from '@chrischall/mcp-utils/scrape';
 
 const BASE = 'https://www.etix.com';
@@ -75,11 +75,7 @@ export interface SuggestResult {
   performers: SuggestPerformer[];
 }
 
-type Row = Record<string, unknown>;
-
-function isRecord(v: unknown): v is Row {
-  return typeof v === 'object' && v !== null && !Array.isArray(v);
-}
+type Row = JsonRecord;
 
 /** The object rows of `raw[key]`, or `[]` when the body or the category
  *  isn't the expected shape (a `null`/non-object body, a non-array

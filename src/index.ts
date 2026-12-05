@@ -2,8 +2,9 @@
 // etix-mcp entrypoint.
 //
 // Boot sequence:
-//   1. Build the fetchproxy bridge transport (createEtixTransport) on 127.0.0.1:37149.
-//      The shared ContextMint Bridge Chrome/Safari extension — installed
+//   1. Build the fetchproxy bridge transport (createEtixTransport). Its port
+//      is left unset unless ETIX_WS_PORT overrides it, so @fetchproxy/server
+//      applies FETCHPROXY_WS_PORT ?? 37149, the shared fleet port. The shared ContextMint Bridge Chrome/Safari extension — installed
 //      separately, not in this repo — connects here.
 //      See https://github.com/nullnet-app/contextmint-bridge/releases
 //      (the fetchproxy extension renamed, same maintainer — see
@@ -20,7 +21,8 @@
 // DataDome interstitial, so every request rides the user's signed-in,
 // already-cleared etix.com browser tab via the fetchproxy bridge. No
 // Etix account is required — this is public event-discovery data.
-import { runMcp } from '@chrischall/mcp-utils';
+import { runMcp, readPortEnv } from '@chrischall/mcp-utils';
+import { FETCHPROXY_DEFAULT_PORT } from '@chrischall/mcp-utils/fetchproxy';
 import { bridgePort } from './config.js';
 import { EtixClient } from './client.js';
 import { createEtixTransport } from './transport-fetchproxy.js';
@@ -52,7 +54,7 @@ await runMcp({
     (server) => registerHealthcheckTools(server, client),
   ],
   banner:
-    `[etix-mcp] v${VERSION} — WebSocket bridge via @fetchproxy/server on 127.0.0.1:${port}. ` +
+    `[etix-mcp] v${VERSION} — WebSocket bridge via @fetchproxy/server on 127.0.0.1:${port ?? readPortEnv('FETCHPROXY_WS_PORT', FETCHPROXY_DEFAULT_PORT)}. ` +
     'Install the ContextMint Bridge extension (see https://github.com/nullnet-app/contextmint-bridge/releases) ' +
     'and open etix.com. This project was developed and is maintained by AI (Claude). ' +
     'Use at your own discretion.',
