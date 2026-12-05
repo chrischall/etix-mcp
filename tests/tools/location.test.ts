@@ -24,7 +24,7 @@ describe('etix_find_location', () => {
     const res = await harness.callTool('etix_find_location', {
       query: 'Charlotte, NC',
     });
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(postJson).toHaveBeenCalledWith(
       '/ticket/api/online/geolocation/search',
       { cityOrPostalCode: 'Charlotte, NC', country: 'USA' },
@@ -66,7 +66,7 @@ describe('etix_find_location', () => {
       );
       const res = await h.callTool('etix_find_location', { query: 'Atlantis' });
       expect(res.isError).toBeFalsy();
-      const data = parseToolResult(res);
+      const data = parseToolResult<any>(res);
       expect(data).toMatchObject({ query: 'Atlantis', found: false });
       expect(data.message).toMatch(/no location matched/i);
       expect('latitude' in data).toBe(false);
@@ -78,7 +78,7 @@ describe('etix_find_location', () => {
     const postJson = vi.fn().mockResolvedValue({ latitude: 1.5, longitude: -2.5, city: 'X' });
     const client = { postJson } as unknown as EtixClient;
     const h = await createTestHarness((server) => registerLocationTools(server, client));
-    const data = parseToolResult(await h.callTool('etix_find_location', { query: 'X' }));
+    const data = parseToolResult<any>(await h.callTool('etix_find_location', { query: 'X' }));
     expect(data).toMatchObject({ found: true, latitude: 1.5, longitude: -2.5, city: 'X' });
     await h.close();
   });

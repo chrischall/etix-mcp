@@ -23,7 +23,7 @@ describe('etix_get_event', () => {
       registerEventTools(server, client)
     );
     const res = await harness.callTool('etix_get_event', { event_id: 39004863 });
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(fetchHtml).toHaveBeenCalledWith('/ticket/p/39004863');
     expect(data).toMatchObject({
       event_id: 39004863,

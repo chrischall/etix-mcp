@@ -16,7 +16,7 @@ const BRIDGE = {
   last_failure_at: null,
   last_failure_reason: null,
   consecutive_failures: 0,
-};
+} as BridgeProbeResult['bridge'];
 
 /** camelCased `BridgeHealth` the shared tool reads for `last_extension_message_at`. */
 const STATUS = { lastExtensionMessageAt: 1_700_000_000_000 } as unknown as BridgeStatus;
@@ -62,7 +62,7 @@ describe('etix_healthcheck', () => {
       registerHealthcheckTools(server, stubClient(fetchHtml))
     );
     const res = await harness.callTool('etix_healthcheck', {});
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(fetchHtml).toHaveBeenCalledWith('/robots.txt');
     expect(data.ok).toBe(true);
     expect(data.bridge.role).toBe('host');
@@ -79,7 +79,7 @@ describe('etix_healthcheck', () => {
       registerHealthcheckTools(server, stubClient(fetchHtml))
     );
     const res = await h.callTool('etix_healthcheck', {});
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(data.ok).toBe(false);
     expect(data.error).toBeDefined();
     expect(data.hint.length).toBeGreaterThan(0);
@@ -94,7 +94,7 @@ describe('etix_healthcheck', () => {
       registerHealthcheckTools(server, stubClient(fetchHtml))
     );
     const res = await h.callTool('etix_healthcheck', {});
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(data.ok).toBe(false);
     expect(data.error.kind).toBe('bot_wall');
     expect(data.hint).toMatch(/DataDome/);
@@ -118,7 +118,7 @@ describe('etix_healthcheck', () => {
       registerHealthcheckTools(server, stubClient(fetchHtml))
     );
     const res = await h.callTool('etix_healthcheck', {});
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(data.ok).toBe(false);
     expect(data.error.kind).toBe('bot_wall');
     expect(data.hint).toMatch(/DataDome/);
@@ -133,7 +133,7 @@ describe('etix_healthcheck', () => {
       registerHealthcheckTools(server, stubClient(fetchHtml))
     );
     const res = await h.callTool('etix_healthcheck', {});
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(data.error.kind).toBe('bot_wall');
     // Structured diagnostics belong in error.detail, not baked into the hint.
     expect(data.error.detail).toEqual({ vendor: 'DataDome', retry_after_seconds: 45 });
