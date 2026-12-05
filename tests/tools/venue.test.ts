@@ -23,7 +23,7 @@ describe('etix_get_venue', () => {
       registerVenueTools(server, client)
     );
     const res = await harness.callTool('etix_get_venue', { venue_id: 17987 });
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(fetchHtml).toHaveBeenCalledWith('/ticket/v/17987');
     expect(data).toMatchObject({
       venue_id: 17987,

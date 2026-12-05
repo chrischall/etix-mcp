@@ -6,7 +6,7 @@
   "version": "1.2.0",
   "description": "Etix event discovery for Claude — search events, venues & performers and fetch event details",
   "author": {
-    "name": "Chris Chall",
+    "name": "Chris Hall",
     "email": "chris.c.hall@gmail.com",
     "url": "https://github.com/chrischall"
   },
@@ -23,6 +23,11 @@
     "tickets",
     "concerts"
   ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  },
   "server": {
     "type": "node",
     "entry_point": "dist/bundle.js",
@@ -33,6 +38,7 @@
       ],
       "env": {
         "ETIX_WS_PORT": "${user_config.ws_port}",
+        "FETCHPROXY_WS_PORT": "${user_config.fetchproxy_ws_port}",
         "ETIX_DEBUG": "${user_config.debug}",
         "FETCHPROXY_WS_HOST": "${user_config.fetchproxy_ws_host}",
         "FETCHPROXY_IDENTITY_DIR": "${user_config.fetchproxy_identity_dir}"
@@ -43,7 +49,13 @@
     "ws_port": {
       "type": "string",
       "title": "Bridge WebSocket port (optional)",
-      "description": "Optional. Override the fetchproxy WebSocket port (default 37149, the shared fleet port). Leave blank for the default.",
+      "description": "Optional. Override the fetchproxy WebSocket port for this server only. Leave blank to use FETCHPROXY_WS_PORT, else 37149 (the shared fleet port).",
+      "required": false
+    },
+    "fetchproxy_ws_port": {
+      "type": "string",
+      "title": "Fleet bridge WebSocket port (optional)",
+      "description": "Optional. The fetchproxy WebSocket port shared by every fleet server (default 37149). Leave blank for the default.",
       "required": false
     },
     "debug": {

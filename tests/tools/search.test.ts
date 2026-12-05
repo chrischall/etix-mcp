@@ -25,7 +25,7 @@ describe('etix_search', () => {
       registerSearchTools(server, client)
     );
     const res = await harness.callTool('etix_search', { keywords: 'jazz' });
-    const data = parseToolResult(res);
+    const data = parseToolResult<any>(res);
     expect(fetchJson).toHaveBeenCalledWith(
       '/ticket/api/online/search/suggest?keywords=jazz'
     );

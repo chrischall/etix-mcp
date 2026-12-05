@@ -6,33 +6,16 @@
 // an unexpanded `${user_config.debug}` stays off). The returned object
 // structurally satisfies `EtixTransport` — no delegating wrapper class.
 //
-// IMPORTANT: the whole fetchproxy fleet binds the SAME concentrator port
-// (37149). The ContextMint Bridge browser extension dials that one port; the
-// first server to bind is host, the rest peer through it. A new
-// fetchproxy MCP MUST default to 37149 or the extension never connects.
+// The port is forwarded only when set (ETIX_WS_PORT). Left unset,
+// @fetchproxy/server applies `FETCHPROXY_WS_PORT ?? 37149`: the whole
+// fetchproxy fleet binds that one concentrator port, which the ContextMint
+// Bridge extension dials.
 
-import {
-  createFetchproxyTransport,
-  FetchproxyBridgeDownError,
-  FetchproxyTimeoutError,
-  FetchproxyProtocolError,
-  classifyBridgeError,
-  type BridgeError,
-} from '@chrischall/mcp-utils/fetchproxy';
+import { createFetchproxyTransport } from '@chrischall/mcp-utils/fetchproxy';
 import type { EtixTransport } from './transport.js';
-import { DEFAULT_PORT } from './config.js';
-
-// Re-exported so downstream callers (healthcheck, future tools) can still
-// `import { FetchproxyBridgeDownError } from './transport-fetchproxy.js'`.
-export {
-  FetchproxyBridgeDownError,
-  FetchproxyTimeoutError,
-  FetchproxyProtocolError,
-  classifyBridgeError,
-};
-export type { BridgeError };
 
 export interface EtixTransportOptions {
+  /** Explicit bridge port; omit to let FETCHPROXY_WS_PORT ?? 37149 apply. */
   port?: number;
   /** MCP server version. Should match package.json + the banner in index.ts. */
   version: string;
@@ -46,7 +29,7 @@ export interface EtixTransportOptions {
  */
 export function createEtixTransport(opts: EtixTransportOptions): EtixTransport {
   return createFetchproxyTransport({
-    port: opts.port ?? DEFAULT_PORT,
+    ...(opts.port !== undefined ? { port: opts.port } : {}),
     serverName: 'etix-mcp',
     version: opts.version,
     // Canonical `[etix-mcp:bridge] listening on …` startup banner (stderr).

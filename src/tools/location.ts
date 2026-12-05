@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EtixClient } from '../client.js';
+import { isRecord } from '@chrischall/mcp-utils';
 import { minifiedResult } from '../mcp.js';
 import { familyMeta } from './hints.js';
 
@@ -29,7 +30,7 @@ interface GeoResult {
 type ResolvedGeo = GeoResult & { latitude: number; longitude: number };
 
 function asGeoResult(body: unknown): ResolvedGeo | undefined {
-  if (typeof body !== 'object' || body === null || Array.isArray(body)) return undefined;
+  if (!isRecord(body)) return undefined;
   const geo = body as GeoResult;
   return Number.isFinite(geo.latitude) && Number.isFinite(geo.longitude)
     ? (geo as ResolvedGeo)

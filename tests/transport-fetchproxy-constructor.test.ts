@@ -32,11 +32,11 @@ async function load() {
 }
 
 describe('createEtixTransport — factory options', () => {
-  it('binds the shared fleet port (37149) and etix.com domain', async () => {
+  it('leaves the port unset by default, so @fetchproxy/server applies FETCHPROXY_WS_PORT ?? 37149', async () => {
     const { createEtixTransport } = await load();
     createEtixTransport({ version: '0.0.0-test' });
     expect(factoryCalls.length).toBe(1);
-    expect(factoryCalls[0]!.port).toBe(37_149);
+    expect('port' in factoryCalls[0]!).toBe(false);
     expect(factoryCalls[0]!.defaultSubdomain).toBe('www');
     expect(factoryCalls[0]!.serverName).toBe('etix-mcp');
     expect(factoryCalls[0]!.version).toBe('0.0.0-test');

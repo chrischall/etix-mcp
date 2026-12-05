@@ -1,13 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { DEFAULT_PORT, bridgePort } from '../src/config.js';
+import { bridgePort } from '../src/config.js';
 
 // fleet-audit#430: ETIX_WS_PORT used to go through a bare Number(), so junk
 // became NaN (or an out-of-range port) and failed at listen() with an opaque
 // RangeError, while the banner printed "NaN".
+//
+// The port is left undefined when ETIX_WS_PORT is unset or junk, so
+// @fetchproxy/server applies its own `FETCHPROXY_WS_PORT ?? 37149` default.
+// A hard-coded 37149 fallback here used to defeat FETCHPROXY_WS_PORT.
 describe('bridgePort', () => {
-  it('defaults to the shared fleet port 37149', () => {
-    expect(DEFAULT_PORT).toBe(37149);
-    expect(bridgePort({})).toBe(37149);
+  it('is undefined when ETIX_WS_PORT is unset, so FETCHPROXY_WS_PORT can apply', () => {
+    expect(bridgePort({})).toBeUndefined();
+    expect(bridgePort({ FETCHPROXY_WS_PORT: '40000' })).toBeUndefined();
   });
 
   it('reads a valid ETIX_WS_PORT', () => {
@@ -15,9 +19,9 @@ describe('bridgePort', () => {
   });
 
   it.each(['abc', '0', '70000', '1.5', '0x10', '${ETIX_WS_PORT}'])(
-    'falls back to 37149 for junk %j instead of NaN',
+    'ignores junk %j instead of becoming NaN',
     (raw) => {
-      expect(bridgePort({ ETIX_WS_PORT: raw })).toBe(37149);
+      expect(bridgePort({ ETIX_WS_PORT: raw })).toBeUndefined();
     }
   );
 });
