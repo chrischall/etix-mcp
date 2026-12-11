@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.1](https://github.com/chrischall/etix-mcp/compare/v1.2.0...v1.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#177](https://github.com/chrischall/etix-mcp/issues/177)) ([ba68cbf](https://github.com/chrischall/etix-mcp/commit/ba68cbf23ba2c571ca937378333383f90950145f))
+* **deps:** bump @chrischall/mcp-utils ([#170](https://github.com/chrischall/etix-mcp/issues/170)) ([c7903b7](https://github.com/chrischall/etix-mcp/commit/c7903b7b2e0f0fa70df1785fe38cfb1d8bda0bed))
+* **deps:** bump node-html-parser ([#167](https://github.com/chrischall/etix-mcp/issues/167)) ([7936055](https://github.com/chrischall/etix-mcp/commit/7936055bc4d82e1ac3f69d01dee13d2798c3d507))
+* **deps:** bump the production-dependencies group across 1 directory with 4 updates ([#179](https://github.com/chrischall/etix-mcp/issues/179)) ([38a940d](https://github.com/chrischall/etix-mcp/commit/38a940d862bc0b1bf23447d1118be44b9f2777fa))
+* **deps:** bump the production-dependencies group with 3 updates ([#169](https://github.com/chrischall/etix-mcp/issues/169)) ([9057e1b](https://github.com/chrischall/etix-mcp/commit/9057e1b13265bfb15a03495fcad3af40597423cb))
+* **deps:** bump the security group across 1 directory with 2 updates ([#174](https://github.com/chrischall/etix-mcp/issues/174)) ([9bb89d9](https://github.com/chrischall/etix-mcp/commit/9bb89d9230eb4c3b957999b057b382fed03a9e17))
+
 ## [1.2.0](https://github.com/chrischall/etix-mcp/compare/v1.1.9...v1.2.0) (2026-11-04)
 
 
