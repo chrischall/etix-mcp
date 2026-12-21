@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/chrischall/etix-mcp/compare/v1.2.1...v1.2.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** restore the dependency versions the 1.2.1 release rolled back ([#183](https://github.com/chrischall/etix-mcp/issues/183)) ([3c69d51](https://github.com/chrischall/etix-mcp/commit/3c69d514e4bc345e6df9a3d4a0d34e272a89d200))
+
 ## [1.2.1](https://github.com/chrischall/etix-mcp/compare/v1.2.0...v1.2.1) (2026-12-18)
 
 
