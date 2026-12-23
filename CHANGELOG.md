@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.3](https://github.com/chrischall/etix-mcp/compare/v1.2.2...v1.2.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#188](https://github.com/chrischall/etix-mcp/issues/188)) ([0db0fba](https://github.com/chrischall/etix-mcp/commit/0db0fbadb6fa3bc8cf26004bda20ae0014eeb515))
+* **deps:** bump the MCP SDK to 2.6.0 ([#189](https://github.com/chrischall/etix-mcp/issues/189)) ([53da9db](https://github.com/chrischall/etix-mcp/commit/53da9dbb970974a1dd25bad8a7371afa9757f49b))
+
+
+### Documentation
+
+* **skills:** regenerate the context-groups and setup section(s) of SKILL.md ([#185](https://github.com/chrischall/etix-mcp/issues/185)) ([ecd142e](https://github.com/chrischall/etix-mcp/commit/ecd142ef70f682d861deeb4e0a7b42c3f8ce963e))
+
 ## [1.2.2](https://github.com/chrischall/etix-mcp/compare/v1.2.1...v1.2.2) (2026-12-21)
 
 
