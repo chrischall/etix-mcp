@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.4](https://github.com/chrischall/etix-mcp/compare/v1.2.3...v1.2.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.2 and fetchproxy to 3.10.1 ([#193](https://github.com/chrischall/etix-mcp/issues/193)) ([ed939f2](https://github.com/chrischall/etix-mcp/commit/ed939f23bac43232cbc17fe934a10cdf6ffc0207))
+* **deps:** bump @fetchproxy/server from 3.9.0 to 3.10.0 in the production-dependencies group ([#191](https://github.com/chrischall/etix-mcp/issues/191)) ([6b504b0](https://github.com/chrischall/etix-mcp/commit/6b504b0377ed4eb601635bd22a939f13a9c3a38b))
+
 ## [1.2.3](https://github.com/chrischall/etix-mcp/compare/v1.2.2...v1.2.3) (2026-12-23)
 
 
